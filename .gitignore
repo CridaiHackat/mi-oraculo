@@ -1,0 +1,5 @@
+node_modules/
+mi-perfil.json
+*.respaldo.json
+mi-oraculo-respaldo-*.json
+test/personal.test.js
