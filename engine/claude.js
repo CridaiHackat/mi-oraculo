@@ -45,7 +45,9 @@ export function buildPrompt({ profile, kind, data, question }) {
 export const clipboardProvider = {
   name: "portapapeles",
   async ask(prompt) {
-    await navigator.clipboard.writeText(prompt);
+    const mac = globalThis.webkit?.messageHandlers?.copy;
+    if (mac) mac.postMessage(prompt);
+    else await navigator.clipboard.writeText(prompt);
     return null; // la respuesta la pega el usuario
   },
 };

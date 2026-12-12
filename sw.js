@@ -1,5 +1,5 @@
 // Generado por tools/gen-sw.mjs. No editar a mano.
-const CACHE = "mioraculo-6527a3a87e";
+const CACHE = "mioraculo-52c19737d5";
 const FILES = [
   "./",
   "./app.js",

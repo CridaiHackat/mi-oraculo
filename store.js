@@ -41,6 +41,8 @@ export function importFile(state, json) {
 
 export async function downloadJson(obj, filename) {
   const text = JSON.stringify(obj, null, 2);
+  const mac = window.webkit?.messageHandlers?.save;
+  if (mac) { mac.postMessage({ name: filename, text }); return; }
   const file = new File([text], filename, { type: "application/json" });
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
     try { await navigator.share({ files: [file], title: filename }); return; } catch (e) { if (e.name === "AbortError") return; }
